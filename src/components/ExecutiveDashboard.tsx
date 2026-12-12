@@ -8,6 +8,7 @@ import {
   FolderKanban,
   GraduationCap,
   Image as ImageIcon,
+  Printer,
   Trophy,
   Users,
 } from 'lucide-react';
@@ -22,6 +23,8 @@ interface ExecutiveDashboardProps {
     mawhiba: MawhibaStudent[];
   };
   onSelectDomain: (domainId: string) => void;
+  onPrintStudents: () => void;
+  onPrintDashboard: () => void;
 }
 
 export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
@@ -30,6 +33,8 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
   items,
   rosters,
   onSelectDomain,
+  onPrintStudents,
+  onPrintDashboard,
 }) => {
   const [rosterTab, setRosterTab] = useState<'mawhiba' | 'bebras'>('mawhiba');
 
@@ -131,10 +136,15 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                 <p className="text-xs text-slate-500">انقر على أي مجال للانتقال مباشرة إلى شواهده</p>
               </div>
             </div>
-            <div className="flex items-center gap-3 text-xs text-slate-600">
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#0F2547]" /> إجمالي الملفات
-              </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onPrintDashboard}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2547]/8 px-3 py-1.5 text-xs font-bold text-[#0F2547] transition hover:bg-[#0F2547] hover:text-white cursor-pointer"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>تقرير الإحصاءات</span>
+              </button>
             </div>
           </div>
 
@@ -226,14 +236,24 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
 
           {/* Student Roster Preview (from ملف_إنجاز_منسق_الموهوبين.docx) */}
           <div className="flex-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-[#C89B3C]" />
                 <h3 className="text-sm font-extrabold text-[#0F2547]">
                   سجل الطلاب الموهوبين وبيبراس
                 </h3>
               </div>
-              <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onPrintStudents}
+                  title="توليد تقرير رسمي بسجل الطلاب المرشحين"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#0F2547]/8 px-2.5 py-1 text-[11px] font-bold text-[#0F2547] transition hover:bg-[#0F2547] hover:text-white cursor-pointer"
+                >
+                  <Printer className="h-3 w-3" />
+                  <span>تقرير السجل</span>
+                </button>
+                <div className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setRosterTab('mawhiba')}
@@ -256,6 +276,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({
                 >
                   بيبراس ({rosters.bebras.length})
                 </button>
+              </div>
               </div>
             </div>
 

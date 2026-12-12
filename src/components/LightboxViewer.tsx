@@ -7,6 +7,7 @@ import {
   ExternalLink,
   FileText,
   Maximize2,
+  Printer,
   QrCode,
   X,
   ZoomIn,
@@ -20,6 +21,7 @@ interface LightboxViewerProps {
   itemsList: EvidenceItem[];
   onClose: () => void;
   onNavigate: (item: EvidenceItem) => void;
+  onPrintItem?: (item: EvidenceItem) => void;
 }
 
 export const LightboxViewer: React.FC<LightboxViewerProps> = ({
@@ -27,6 +29,7 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
   itemsList,
   onClose,
   onNavigate,
+  onPrintItem,
 }) => {
   const [zoom, setZoom] = useState(1);
   const [pdfTab, setPdfTab] = useState<'preview' | 'text'>('preview');
@@ -112,6 +115,18 @@ export const LightboxViewer: React.FC<LightboxViewerProps> = ({
                   <ZoomIn className="h-4 w-4" />
                 </button>
               </>
+            )}
+
+            {onPrintItem && (
+              <button
+                type="button"
+                onClick={() => onPrintItem(item)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 cursor-pointer"
+                title="طباعة بطاقة الشاهد بهوية المدرسة"
+              >
+                <Printer className="h-4 w-4 text-[#E5B84B]" />
+                <span className="hidden sm:inline">طباعة الشاهد</span>
+              </button>
             )}
 
             <button

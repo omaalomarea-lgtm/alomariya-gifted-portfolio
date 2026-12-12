@@ -6,9 +6,9 @@ import { ExecutiveDashboard } from './components/ExecutiveDashboard';
 import { EvidenceExplorer } from './components/EvidenceExplorer';
 import { LightboxViewer } from './components/LightboxViewer';
 import { AdminSyncModal } from './components/AdminSyncModal';
-import { PrintEngine } from './components/PrintEngine';
+import { PrintEngine, type PrintScope } from './components/PrintEngine';
 
-import { CLOUD_CONFIG } from './config/cloudConfig';
+import { CLOUD_CONFIG, resolveAssetUrl } from './config/cloudConfig';
 const STORAGE_SCRIPT_URL = 'alomariya_gas_url';
 const STORAGE_EXTRA_ITEMS = 'alomariya_extra_evidence';
 
@@ -45,7 +45,12 @@ export function App() {
   }>({ item: null, list: [] });
 
   const [isAdminOpen, setIsAdminOpen] = useState(false);
-  const [isPrintOpen, setIsPrintOpen] = useState(false);
+  const [printConfig, setPrintConfig] = useState<{
+    isOpen: boolean;
+    scope: PrintScope;
+    domainId: string;
+    item?: EvidenceItem | null;
+  }>({ isOpen: false, scope: 'full', domainId: 'all', item: null });
 
   const allItems = useMemo(() => {
     const map = new Map<string, EvidenceItem>();
@@ -142,7 +147,7 @@ export function App() {
 
   const handlePrintDomain = (domainId: string) => {
     setSelectedDomain(domainId);
-    setIsPrintOpen(true);
+    setPrintConfig({ isOpen: true, scope: 'single', domainId, item: null });
   };
 
   return (
@@ -151,7 +156,14 @@ export function App() {
         metadata={manifest.metadata}
         totalItems={allItems.length}
         cloudConnected={cloudConnected}
-        onOpenPrintModal={() => setIsPrintOpen(true)}
+        onOpenPrintModal={() =>
+          setPrintConfig({
+            isOpen: true,
+            scope: selectedDomain !== 'all' ? 'single' : 'full',
+            domainId: selectedDomain,
+            item: null,
+          })
+        }
         onOpenAdminModal={() => setIsAdminOpen(true)}
       />
 
@@ -162,6 +174,12 @@ export function App() {
           items={allItems}
           rosters={manifest.rosters}
           onSelectDomain={handleSelectDomainFromDashboard}
+          onPrintStudents={() =>
+            setPrintConfig({ isOpen: true, scope: 'students', domainId: 'all', item: null })
+          }
+          onPrintDashboard={() =>
+            setPrintConfig({ isOpen: true, scope: 'dashboard', domainId: 'all', item: null })
+          }
         />
 
         <EvidenceExplorer
@@ -179,13 +197,37 @@ export function App() {
       </main>
 
       <footer className="no-print mt-12 border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <p className="font-bold text-[#0F2547]">
-          {manifest.metadata.schoolName} — {manifest.metadata.directorate}
-        </p>
-        <p className="mt-1">
-          ملف إنجاز منسق الموهوبين الرقمي: <strong>{manifest.metadata.coordinator}</strong> • قائد
-          المدرسة: <strong>{manifest.metadata.principal}</strong>
-        </p>
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 px-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <img
+              src={resolveAssetUrl('/assets/branding/school-logo.png')}
+              alt="شعار مدارس العمرية الأهلية"
+              className="h-10 w-auto object-contain"
+            />
+            <img
+              src={resolveAssetUrl('/assets/branding/ministry-logo.jpg')}
+              alt="وزارة التعليم"
+              className="h-8 w-auto object-contain"
+            />
+            <img
+              src={resolveAssetUrl('/assets/branding/mawhiba-logo.svg')}
+              alt="موهبة"
+              className="h-8 w-auto object-contain"
+            />
+            <img
+              src={resolveAssetUrl('/assets/branding/excellence-logo.jpg')}
+              alt="جائزة التميز"
+              className="h-9 w-auto object-contain"
+            />
+          </div>
+          <p className="font-bold text-[#0F2547]">
+            {manifest.metadata.schoolName} — {manifest.metadata.directorate}
+          </p>
+          <p>
+            ملف إنجاز منسق الموهوبين الرقمي: <strong>{manifest.metadata.coordinator}</strong> •
+            مدير المدرسة: <strong>{manifest.metadata.principal}</strong>
+          </p>
+        </div>
       </footer>
 
       <LightboxViewer
@@ -193,6 +235,10 @@ export function App() {
         itemsList={lightboxState.list}
         onClose={() => setLightboxState({ item: null, list: [] })}
         onNavigate={(nextItem) => setLightboxState((prev) => ({ ...prev, item: nextItem }))}
+        onPrintItem={(item) => {
+          setLightboxState({ item: null, list: [] });
+          setPrintConfig({ isOpen: true, scope: 'item', domainId: item.domainId, item });
+        }}
       />
 
       <AdminSyncModal
@@ -207,9 +253,11 @@ export function App() {
       />
 
       <PrintEngine
-        isOpen={isPrintOpen}
-        onClose={() => setIsPrintOpen(false)}
-        initialDomainId={selectedDomain}
+        isOpen={printConfig.isOpen}
+        onClose={() => setPrintConfig((prev) => ({ ...prev, isOpen: false }))}
+        initialScope={printConfig.scope}
+        initialDomainId={printConfig.domainId}
+        initialItem={printConfig.item}
         metadata={manifest.metadata}
         summary={manifest.summary}
         domains={manifest.domains}
