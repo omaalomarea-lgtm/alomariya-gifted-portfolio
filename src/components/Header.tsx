@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({
             />
             <span className="h-6 w-px bg-slate-200" />
             <img
-              src={resolveAssetUrl('/assets/branding/mawhiba-logo.svg')}
+              src={resolveAssetUrl('/assets/branding/mawhiba-logo.jpg')}
               alt="موهبة"
               title="مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع (موهبة)"
               className="h-8 w-auto object-contain"

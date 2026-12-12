@@ -348,7 +348,7 @@ export const PrintEngine: React.FC<PrintEngineProps> = ({
                   {/* Left: Ministry, Mawhiba & Excellence Logos */}
                   <div className="flex items-center gap-2">
                     <img
-                      src={resolveAssetUrl('/assets/branding/mawhiba-logo.svg')}
+                      src={resolveAssetUrl('/assets/branding/mawhiba-logo.jpg')}
                       alt="موهبة"
                       className="h-10 w-auto object-contain"
                     />
@@ -429,7 +429,7 @@ export const PrintEngine: React.FC<PrintEngineProps> = ({
                             className="h-12 w-auto object-contain"
                           />
                           <img
-                            src={resolveAssetUrl('/assets/branding/mawhiba-logo.svg')}
+                            src={resolveAssetUrl('/assets/branding/mawhiba-logo.jpg')}
                             alt="موهبة"
                             className="h-12 w-auto object-contain"
                           />

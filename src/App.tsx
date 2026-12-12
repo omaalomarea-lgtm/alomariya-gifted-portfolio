@@ -210,7 +210,7 @@ export function App() {
               className="h-8 w-auto object-contain"
             />
             <img
-              src={resolveAssetUrl('/assets/branding/mawhiba-logo.svg')}
+              src={resolveAssetUrl('/assets/branding/mawhiba-logo.jpg')}
               alt="موهبة"
               className="h-8 w-auto object-contain"
             />
