@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 90" width="220" height="90">
+  <defs>
+    <linearGradient id="mawhibaTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00838F"/>
+      <stop offset="100%" stop-color="#00A896"/>
+    </linearGradient>
+    <linearGradient id="mawhibaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="90" rx="12" fill="#ffffff"/>
+  <!-- Stylized Mawhiba geometric emblem -->
+  <g transform="translate(135, 14)">
+    <path d="M25 6 C35 6, 44 16, 44 28 C44 40, 32 50, 25 58 C18 50, 6 40, 6 28 C6 16, 15 6, 25 6 Z" fill="url(#mawhibaTeal)" opacity="0.92"/>
+    <path d="M25 14 C31 14, 36 20, 36 27 C36 34, 29 41, 25 46 C21 41, 14 34, 14 27 C14 20, 19 14, 25 14 Z" fill="#ffffff" opacity="0.25"/>
+    <circle cx="25" cy="26" r="6" fill="url(#mawhibaGold)"/>
+    <path d="M12 44 Q25 56 38 44" stroke="url(#mawhibaGold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Arabic & English text -->
+  <text x="122" y="42" text-anchor="end" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="24" font-weight="800" fill="#00796B">موهبة</text>
+  <text x="122" y="60" text-anchor="end" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">مؤسسة الملك عبدالعزيز للموهبة</text>
+  <text x="122" y="74" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1" fill="#94A3B8">MAWHIBA</text>
+</svg>
